@@ -236,6 +236,9 @@ test('the Lumovi a plugin needs carries all it uses of the door: what its file s
     [{ changes: [{ kind: 'argoproj.io/Application', actions: ['patch'], harm: [] }] }, 'harm', 'a change’s harm'],
     // Fields a view withholds: an older Lumovi would show them.
     [{ views: [{ withholds: [{ path: 'report.secrets.match', keys: ['report', 'secrets', 'match'] }] }] }, 'withholds', 'a view’s withholds'],
+    // A view's link listed where it leads, and one counting against it there: an older Lumovi would do neither.
+    [{ views: [{ links: [{ name: 'Workload', listedThere: true }] }] }, 'listedThere', 'a link listed where it leads'],
+    [{ views: [{ links: [{ name: 'Workload', listedThere: true, counts: true }] }] }, 'counts', 'a link that counts against where it leads'],
   ]) {
     assert.deepEqual(
       needsProblems({

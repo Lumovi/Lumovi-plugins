@@ -715,6 +715,8 @@ const FILE_KEYS = [
   'choices',
   'harm',
   'withholds',
+  'listedThere',
+  'counts',
 ]
 
 /** Whether version `a` is older than `b`: three numbers each. */
@@ -764,6 +766,8 @@ export function needsProblems({ plugin, used, since, version }) {
     ...(plugin.showsSecrets.length > 0 ? [['its file’s showsSecrets', since.file.showsSecrets]] : []),
     ...((plugin.views ?? []).some((view) => view.manages) ? [['a view’s manages', since.file.manages]] : []),
     ...((plugin.views ?? []).some((view) => view.withholds) ? [['a view’s withholds', since.file.withholds]] : []),
+    ...((plugin.views ?? []).flatMap((view) => view.links ?? []).some((link) => link.listedThere) ? [['a link listed where it leads', since.file.listedThere]] : []),
+    ...((plugin.views ?? []).flatMap((view) => view.links ?? []).some((link) => link.counts) ? [['a link that counts against where it leads', since.file.counts]] : []),
     ...((plugin.changes ?? []).length > 0 ? [['its file’s changes', since.file.changes]] : []),
     ...((plugin.opens ?? []).length > 0 ? [['its file’s opens', since.file.opens]] : []),
     ...((plugin.links ?? []).length > 0 ? [['its file’s links', since.file.links]] : []),

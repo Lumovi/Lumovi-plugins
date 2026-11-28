@@ -38,5 +38,11 @@ nothing while another of its Deployment's runs pods or is newer, is of what's go
 counted. Where the ReplicaSets can't be read, the page says so, with Try again, and each
 ReplicaSet's report is its own row until they can.
 
+Each report is listed in the detail of what it's about too, among the objects that point there,
+with its status: a vulnerability or exposed-secret report says its container. The worst of a
+workload's vulnerability, misconfiguration and exposed-secret reports, critical or high, is in the
+Findings column of Lumovi's workload lists, where the reports of a Deployment's running ReplicaSets
+count as its own. RBAC reports are of roles, so they're listed only where they point.
+
 Nothing is scanned, fixed or looked up anywhere from Lumovi: what Trivy wrote in the cluster is all
 there is. ClusterComplianceReports stay a list.

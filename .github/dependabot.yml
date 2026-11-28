@@ -1,0 +1,18 @@
+version: 2
+# The actions' pins, weekly on Saturday: minor and patch bumps in one pull request, a major by
+# itself, since those are the ones to read. A release is proposed once it's a week old, time for a
+# bad one to be pulled or fixed. Security updates don't wait for the day, a group or the week.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 4
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']

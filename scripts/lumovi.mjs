@@ -23,8 +23,22 @@ export function checkoutAt(path) {
   return checkout
 }
 
-/** The checkout's own esbuild: the one its lock file names, and the only one these scripts use. */
-export const esbuildOf = (checkout) => createRequire(join(checkout, 'package.json'))('esbuild')
+/**
+ * The checkout's own esbuild: the one its lock file names, and the only one these scripts use. A
+ * Lumovi that names none of its own (from electron-vite 6) builds with its vite's, so that's it.
+ */
+export function esbuildOf(checkout) {
+  const own = createRequire(join(checkout, 'package.json'))
+  let path
+  try {
+    path = own.resolve('esbuild')
+  } catch (error) {
+    // (Only where it has none: one that's there and won't load is a broken checkout, and says so.)
+    if (error?.code !== 'MODULE_NOT_FOUND') throw error
+    path = createRequire(own.resolve('vite/package.json')).resolve('esbuild')
+  }
+  return own(path)
+}
 
 /**
  * Some of Lumovi's own code, from the checkout (`lines`: what to export, from where in it), built
